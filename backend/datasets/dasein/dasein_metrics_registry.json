@@ -1,0 +1,28 @@
+{
+  "name_of_metric": {
+    "file": "path/to/file.file",
+    "label": "Label",
+    "unit": "Unit",
+    "scope": "Global or Else",
+    "category": "Category",
+    "frequency": "Frequency"
+  },
+
+  "CrdOilPrBrl_WTI_USAEIA": {
+    "file": "backend/datasets/dasein/CrdOilPrBrl_WTI_USAEIA.json",
+    "label": "USD per Crude Oil per Barrel [(USD)/(bbl)], West Texas Intermediate, U.S. Energy Information Administration",
+    "unit": "[(USD)/(bbl)]",
+    "scope": "USA",
+    "category": "Category",
+    "frequency": "daily"
+  },
+
+  "CrdOilPrBrl_Brent_USAEIA": {
+    "file": "backend/datasets/dasein/CrdOilPrBrl_Brent_USAEIA.json",
+    "label": "USD per Crude Oil per Barrel [(USD)/(bbl)], Europe Brent Spot Price Free on Board, U.S. Energy Information Administration",
+    "unit": "[(USD)/(bbl)]",
+    "scope": "Global",
+    "category": "Category",
+    "frequency": "daily"
+  }
+}

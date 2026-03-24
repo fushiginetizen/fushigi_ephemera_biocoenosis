@@ -1,0 +1,85 @@
+/* Base Styles */
+body { 
+    margin: 0; 
+    font-family: monospace; 
+    background: #f4f4f4; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Fill the whole screen vertically */
+}
+
+/* 1. Controls at the top */
+#controls-section {
+    background: white;
+    padding: 20px;
+    border-bottom: 2px solid black;
+    display: flex;
+    gap: 40px;
+    flex-shrink: 0; /* Prevents this section from squashing */
+}
+
+/* 2. The scrolling timeline area */
+#timeline-scroll-area {
+    flex-grow: 1; /* Takes up the remaining vertical space */
+    overflow-x: auto;  /* Horizontal scroll for the timeline */
+    overflow-y: hidden;
+    background: #ffffff;
+    position: relative;
+    border-bottom: 2px solid black;
+}
+
+/* The actual long container. Width is manipulated in JS */
+#timeline-container {
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#chart-wrapper {
+    height: 70%; /* Top 70% is for the line graph */
+    position: relative;
+    width: 100%;
+}
+
+#events-wrapper {
+    height: 30%; /* Bottom 30% is for the events */
+    position: relative;
+    width: 100%;
+    border-top: 1px solid #e0e0e0; /* The "Timeline axis" visual separator */
+}
+
+/* 3. Event Details at the bottom */
+#active-event-display {
+    background: #f9f9f9;
+    padding: 20px;
+    min-height: 120px;
+    flex-shrink: 0; /* Stays at the bottom */
+}
+
+#event-title { margin-top: 0; color: #333; }
+#event-desc { margin-bottom: 0; color: #666; font-size: 16px; line-height: 1.4; }
+
+/* Event Icons */
+.event-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    font-size: 14px;
+    /* Translate -50% centers the circle exactly on its X coordinate */
+    transform: translateX(-50%); 
+}
+
+.event-circle.active {
+    border-radius: 4px; 
+    border: 2px solid black;
+    transform: translateX(-50%) scale(1.2);
+    z-index: 10;
+}

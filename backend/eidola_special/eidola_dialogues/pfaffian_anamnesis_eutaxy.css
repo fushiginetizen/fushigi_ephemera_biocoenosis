@@ -1,0 +1,254 @@
+/* IMPORTS */
+@font-face {
+  font-family: "kairosFont";
+  src: url("backend/assets/fonts/Centrum_Light.ttf");
+}
+
+
+
+/* === BASE === */
+body {
+    transition: 2s ease-in-out;
+    margin: 0; background: #050505; color: white;
+    font-family: monospace; overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+}
+:root {
+    --aura-color: transparent; 
+}
+
+
+
+/* SCREEN READER ONLY - Visually hidden, structurally present */
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+/* --- SCENE & START SCREEN --- */
+#startScreen {
+    position: absolute; top:0; left:0; width: 100%; height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 1s ease; z-index: 10; background: black;
+    font-family: 'Arial' monospace;
+}
+.blink_trigger {
+    animation: blink_animation 1.25s ease-in-out infinite alternate;
+}
+@keyframes blink_animation {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.1;
+    }
+}
+.warningTitle {
+    font-size: 80px;
+    padding: 10px;
+}
+.warningText {
+    font-size: 50px;
+}
+.warningText div {
+    font-size: 40px;
+    padding-left: 25px;
+}
+.pressStart {
+    font-size: 35px;
+    padding: 100px;
+}
+#startScreen.fade-out { opacity: 0; pointer-events: none; }
+
+
+
+#scene {
+    transition: opacity 1.5s ease;
+    height: 100vh; width: 100vw;
+}
+
+
+
+/* --- DIALOGUE BOX --- */
+#portraitImg { width: 80px; height: 80px; object-fit: contain; }
+#speakerName { font-weight: bold; color: rgb(255, 255, 199); margin-bottom: 10px; font-size: 50px; }
+/* --- CYCLING DIALOGUE BOXES --- */
+.dialogueBox {
+    position: absolute; 
+    top: 5%; /* This saves the day! */
+    left: 20%; 
+    width: 60%; 
+    height: 20%;
+    border: 1px solid gray; 
+    padding: 20px; 
+    box-sizing: border-box;
+    display: flex; gap: 20px; 
+    background: rgba(0,0,0,0.65);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    
+    /* Smooth transitions for everything */
+    transition: transform 1.2s ease, opacity 1.2s ease, filter 1.2s ease;
+}
+#dialogueAura {
+    position: absolute;
+    top: 15%; /* Keeps it near the top where the dialogue is */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0px; height: 0px; /* It doesn't need size, its glowing ::before does the work */
+    z-index: 0;
+}
+.db-name {
+    font-weight: bold;
+    color: yellow;
+    margin-bottom: 10px;
+    text-shadow: 0px 0px 8px rgba(255, 255, 255, 0.6);
+    opacity: 1;
+}
+.db-text {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+    line-height: 1.4;
+    opacity: 1;
+}
+/* State 1: Hidden below the blurry barrier */
+.db-below {
+    transform: translateY(20vh); /* Pushed down */
+    opacity: 0;
+    filter: blur(15px);
+}
+/* State 2: Active and reading in the center */
+.db-active {
+    transform: translateY(5vh); /* Floating near the top */
+    opacity: 1;
+    filter: blur(0px); /* Crystal clear */
+}
+/* State 3: Pushed up and out through the blurry barrier */
+.db-above {
+    transform: translateY(-10vh); /* Pushed up off screen */
+    opacity: 0;
+    filter: blur(15px);
+}
+.portraitImg { width: 80px; height: 80px; object-fit: contain; }
+.dialogueTextBox {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+/* --- VISUAL WINDOWS --- */
+.visualWindow {
+    position: absolute;
+}
+.visualWindow::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%; 
+    transform: translate(-50%, -50%);
+    width: var(--aura-width, 100vw); 
+    height: var(--aura-height, 80vh);
+    background: radial-gradient(ellipse closest-side, 
+        var(--aura-color, transparent) 0%, 
+        rgba(0,0,0,0) 100%);
+    z-index: -1; 
+    opacity: 0;
+    transition: opacity 1200ms ease-in-out;
+    pointer-events: none;
+}
+.visualWindow.bg-visible::before {
+    opacity: 1;
+}
+
+
+
+#strife1, #salt1, #strife2, #salt2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all 1.5s ease-in-out;
+    display: flex; justify-content: center; align-items: center;
+}
+.strife1_img {
+    display: block;
+    max-width: 80vw;  
+    max-height: 80vh; 
+    object-fit: contain;
+    opacity: 0;
+    filter: blur(15px);
+    transition: opacity 2.5s ease-in-out, filter 2.5s ease-in-out;
+}
+.strife1_img.img_visible {
+    opacity: 1;
+}
+.strife1_img.img_clear_ish {
+    filter: blur(5px);
+}
+.strife1_img.img_clear_all {
+    filter: blur(0px);
+}
+.salt1_fig1_img {
+    display: block;
+    max-width: 15vw;
+    max-height: 15vh;
+    object-fit: contain;
+    opacity: 0;
+}
+.salt1_fig2_img {
+    display: block;
+    max-width: 20vw;
+    max-height: 20vh;
+    object-fit: contain;
+    opacity: 0;
+    background: radial-gradient(#e2dcdc 0%, #e2dcdc8b 20%, #e2dcdc3b 45%, #e2dcdc00 70%);
+}
+.salt1_fig2 {
+    display: block;
+    max-width: 40vw;
+    max-height: 40vh;
+    object-fit: contain;
+    opacity: 0;
+    background: radial-gradient(#e2dcdc 0%, #e2dcdc8b 20%, #e2dcdc3b 45%, #e2dcdc00 70%);
+}
+
+
+
+/* --- DIALOGUE HIGHLIGHTS --- */
+.highlight-word {
+    color: #f6ff00; /* A nice golden yellow */
+    font-weight: bold;
+    opacity: 1;
+}
+
+/* --- BACKGROUND ANIMATIONS --- */
+/* A quick little "pop" animation for when the Salt window reacts */
+@keyframes popInReaction {
+    0% { transform: scale(0.8); opacity: 0.5; filter: blur(5px); }
+    50% { transform: scale(1.1); filter: blur(0px); }
+    100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+}
+
+.pop-in {
+    animation: popInReaction 0.6s ease-out forwards;
+}
+
+
+
+/* Window Focus States */
+#salt1.hidden { left: 40%; opacity: 0; transform: scale(0.8); pointer-events: none; }
+
+#strife1.dialogueDrop_moveStrife1 { top: 60%; transition: 1.5s ease-in-out;}
+
+#strife1.salt1Entry { 
+    left: 72.5%;
+    top: 42.5%; 
+    transform: translate(-50%, -50%) scale(0.55);
+}
+#salt1.salt1Entry { 
+    left: 20%; 
+    top: 65%; 
+    transform: translate(-50%, -50%) scale(1);
+}

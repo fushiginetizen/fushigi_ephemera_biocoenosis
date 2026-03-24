@@ -1,0 +1,36 @@
+{
+  "events":[
+    {
+      "date": "2020.04.20",
+      "title": "WTI Oil Goes Negative",
+      "description": "Oil futures crashed to -$37 a barrel due to lack of storage at Cushing.",
+      "category": "economics",
+      "color": "#ff0000",
+      "symbol": "🛢️"
+    },
+    {
+      "date": "2020.04.20",
+      "title": "Another Event on Same Day",
+      "description": "This tests the vertically stacked circles.",
+      "category": "society",
+      "color": "#0000ff",
+      "symbol": "⚠️"
+    },
+    {
+      "date": "2022.06.24",
+      "title": "Dobbs v Jackson, the overturnment of Roe v Wade.",
+      "description": "ABC.",
+      "category": "law",
+      "color": "#ff0f0f",
+      "symbol": "⚖"
+    },
+    {
+      "date": "2025.10.20",
+      "title": "The White House East Wing demolition begins.",
+      "description": "ABC.",
+      "category": "history",
+      "color": "#ff0f0f",
+      "symbol": "ℋ"
+    }
+  ]
+}

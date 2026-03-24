@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Kairos' Pfaffian Anamnesis Eutaxy</title>
+    <script>
+        (function(){
+            var host = location.hostname || '';
+            var baseRoot = '/';
+            if (host.endsWith('github.io')) {
+                var parts = location.pathname.split('/');
+                if (parts.length > 1 && parts[1]) baseRoot = '/' + parts[1] + '/';
+            }
+            var b = document.createElement('base');
+            b.href = baseRoot;
+            document.head.prepend(b);
+            window.__BASE_ROOT__ = baseRoot;
+        })();
+    </script>
+    <link rel="stylesheet" href="backend/eidola_special/eidola_dialogues/pfaffian_anamnesis_eutaxy.css">
+</head>
+
+<body>
+    <div id="stage">
+        <!-- START SCREEN -->
+        <div id="startScreen">
+
+            <div class="warningTitle">
+                <u>Warning</u>
+            </div>
+
+            <div class="warningText">
+                This webpage contains:
+                <div>&#8226;&nbsp;&nbsp;sound,</div>
+                <div>&#8226;&nbsp;&nbsp;increments,</div>
+            </div>
+
+            <div class="pressStart">
+                Loading . . .
+            </div>
+
+        </div>
+
+        <div id="ariaReader" class="sr-only" aria-live="polite"></div>
+
+        <!-- DIALOGUE SCENE -->
+        <div id="scene"  style="opacity: 0; pointer-events: none;">
+
+            <div id="dialogueAura" class="visualWindow"></div>
+
+            <!-- DIALOGUE BOX 1 -->
+            <div id="db1" class="dialogueBox db-below">
+                <div class="portrait"><img class="portraitImg"></div>
+                <div class="dialogueTextBox">
+                    <div class="db-name"></div>
+                    <div class="db-text"></div>
+                </div>
+            </div>
+            
+            <!-- DIALOGUE BOX 2 -->
+            <div id="db2" class="dialogueBox db-below">
+                <div class="portrait"><img class="portraitImg"></div>
+                <div class="dialogueTextBox">
+                    <div class="db-name"></div>
+                    <div class="db-text"></div>
+                </div>
+            </div>
+
+            <div id="salt1" class="visualWindow">
+                <img class="salt1_fig1_img">
+                <img class="salt1_fig2_img">
+                <video class="salt1_fig2" autoplay loop muted>
+                    <source type="video/webm">
+                </video>
+                <div class="salt1_txt1"></div>
+            </div>
+            <div id="strife1" class="visualWindow">
+                <img class="strife1_img">
+            </div>
+            <div id="salt2" class="visualWindow"></div>
+            <div id="strife2" class="visualWindow"></div>
+        </div>
+    </div>
+
+    <script type="module" src="backend/eidola_special/eidola_dialogues/pfaffian_anamnesis_eutaxy_engine.js"></script>
+
+</body>
+</html>
