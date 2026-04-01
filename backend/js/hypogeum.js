@@ -5,29 +5,24 @@ import * as CANNON from 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cann
 
 // 1. SCENE SETUP
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x87CEEB); // Sky color
+scene.background = new THREE.Color(0x87CEEB); 
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 5, 10); // start the camera behind and above the player
+camera.position.set(0, 5, 10); 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
+// FIX: Create a smooth target for the camera to look at to prevent swinging
+const cameraTarget = new THREE.Vector3(); 
+
 // 2. LIGHTING
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.6); // Soft white light
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.6); 
 scene.add(ambientLight);
 
 const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
 directionalLight.position.set(10, 20, 10);
 scene.add(directionalLight);
-
-// 3. ENVIRONMENT (Placeholder Floor)
-// Later, you will replace this with your Blender .glb file!
-const floorGeo = new THREE.BoxGeometry(50, 1, 50);
-const floorMat = new THREE.MeshStandardMaterial({ color: 0x2e8b57 }); // Sea green
-const floor = new THREE.Mesh(floorGeo, floorMat);
-floor.position.y = -0.5; // Top of the floor is at Y = 0
-scene.add(floor);
 
 // --- PHYSICS WORLD (cannon-es) ---
 const world = new CANNON.World();
@@ -35,7 +30,14 @@ world.gravity.set(0, -30, 0);
 world.broadphase = new CANNON.NaiveBroadphase();
 world.solver.iterations = 10;
 
-// helper to track the ground physics body (set when GLB loads)
+// FIX: Create a frictionless material to prevent the sphere from snagging on Trimesh edges
+const physicsMaterial = new CANNON.Material('standard');
+const physicsContactMaterial = new CANNON.ContactMaterial(physicsMaterial, physicsMaterial, {
+    friction: 0.0,
+    restitution: 0.0 // No bouncing
+});
+world.addContactMaterial(physicsContactMaterial);
+
 let groundBody = null;
 
 // GLB loader (training ground)

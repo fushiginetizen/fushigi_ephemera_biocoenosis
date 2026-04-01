@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Kairos' Equifinality Anamnesis Inapposite</title>
+    <script>
+        (function(){
+            var host = location.hostname || '';
+            var baseRoot = '/';
+            if (host.endsWith('github.io')) {
+                var parts = location.pathname.split('/');
+                if (parts.length > 1 && parts[1]) baseRoot = '/' + parts[1] + '/';
+            }
+            var b = document.createElement('base');
+            b.href = baseRoot;
+            document.head.prepend(b);
+            window.__BASE_ROOT__ = baseRoot;
+        })();
+    </script>
+    <!-- Dialogue stylesheet -->
+    <link rel="stylesheet" href="backend/eidola_special/eidola_dialogues/equifinality_anamnesis_inapposite.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+</head>
+
+<body>
+    <div id="stage">
+        <!-- START SCREEN -->
+        <div id="startScreen">
+            <div class="warningTitle"><u>Warning</u></div>
+            <div class="warningText">This webpage contains sound.</div>
+            <div class="pressStart">Loading . . .</div>
+        </div>
+
+        <div id="ariaReader" class="sr-only" aria-live="polite"></div>
+
+        <!-- DIALOGUE SCENE -->
+        <div id="scene" style="opacity: 0; pointer-events: none;">
+
+            <div id="dialogueAura" class="visualWindow"></div>
+
+            <!-- DIALOGUE BOX 1 -->
+            <div id="db1" class="dialogueBox db-below">
+                <div class="portrait"><img class="portraitImg"></div>
+                <div class="dialogueTextBox">
+                    <div class="db-name"></div>
+                    <div class="db-text"></div>
+                </div>
+            </div>
+            
+            <!-- DIALOGUE BOX 2 -->
+            <div id="db2" class="dialogueBox db-below">
+                <div class="portrait"><img class="portraitImg"></div>
+                <div class="dialogueTextBox">
+                    <div class="db-name"></div>
+                    <div class="db-text"></div>
+                </div>
+            </div>
+
+            <!-- THE STAGE ACTORS -->
+            <div id="problem_statement" class="visualWindow">
+                <h2>The Main Forward Path</h2>
+                <ol>
+                    <li><strong>Input Signal:</strong> <span class="math">R(s)</span> enters the positive (+) terminal of <strong>Summing Junction 1</strong>.</li>
+                    <li><strong>Summing Junction 1</strong> outputs signal <span class="math">E<sub>1</sub>(s)</span>.</li>
+                    <li><span class="math">E<sub>1</sub>(s)</span> enters <span class="block-name">Block A</span> [ Gain = <span class="math">K</span> ]. The output is <span class="math">V<sub>1</sub>(s)</span>.</li>
+                    <li><span class="math">V<sub>1</sub>(s)</span> enters <span class="block-name">Block B</span> [ Integrator = <div class="fraction"><span>1</span><span class="fdn">s</span></div> ]. The output is <span class="math">V<sub>2</sub>(s)</span>.</li>
+                    <li><span class="math">V<sub>2</sub>(s)</span> enters the positive (+) terminal of <strong>Summing Junction 2</strong>.</li>
+                    <li><strong>Summing Junction 2</strong> outputs signal <span class="math">E<sub>2</sub>(s)</span>.</li>
+                    <li><span class="math">E<sub>2</sub>(s)</span> enters <span class="block-name">Block C</span> [ Plant = <div class="fraction"><span>1</span><span class="fdn">s + 5</span></div> ]. The output is the final system output, <span class="math">C(s)</span>.</li>
+                </ol>
+            </div>
+
+            <div id="actor1" class="visualWindow">
+                <img class="actor1_img">
+            </div>
+            
+            <div id="actor2" class="visualWindow">
+                <img class="actor2_img">
+            </div>
+
+            <div id="actor3" class="visualWindow">
+                <video id="actor3_video" class="actor3_video" muted playsinline>
+                    <source src="" type="video/webm">
+                </video>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Dialogue engine -->
+    <script type="module" src="backend/eidola_special/eidola_dialogues/equifinality_anamnesis_inapposite_engine.js"></script>
+
+</body>
+</html>
